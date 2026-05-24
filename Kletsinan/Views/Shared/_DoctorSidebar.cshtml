@@ -1,0 +1,27 @@
+﻿<div class="doctor-sidebar">
+
+    <h5 class="blue-text">Рабочее место врача</h5>
+
+    <div class="collection">
+
+        <a asp-controller="Doctor"
+           asp-action="Index"
+           class="collection-item waves-effect">
+            Дневник врача
+        </a>
+
+        <a asp-controller="Doctor"
+           asp-action="PatientHistory"
+           class="collection-item waves-effect">
+            История пациентов
+        </a>
+
+        <a asp-controller="Appointments"
+           asp-action="CreateAppointmentView"
+           class="collection-item waves-effect">
+            Записать пациента
+        </a>
+
+    </div>
+
+</div>

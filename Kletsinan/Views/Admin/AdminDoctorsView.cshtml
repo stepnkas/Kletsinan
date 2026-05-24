@@ -1,0 +1,61 @@
+﻿@model IEnumerable<Kletsinan.Models.DoctorSimpleModel>
+
+@{
+    ViewData["Title"] = "Управление докторами";
+}
+
+<h3>@ViewData["Title"]</h3>
+
+<p>
+    <a asp-controller="Admin" asp-action="CreateDoctorView" class="btn waves-effect waves-light blue">Создать нового доктора</a>
+</p>
+<table class="striped">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.DoctorId)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.FirstNameD)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.LastNameD)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Specialization)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.DoctorId)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.FirstNameD)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.LastNameD)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Specialization)
+            </td>
+                <td>
+                    <div class="btn-group">
+                        <a asp-controller="Admin" asp-action="EditDoctorView" asp-route-doctorId="@item.DoctorId" class="btn waves-effect waves-light blue">Изменить данные доктора</a>
+                    </div>
+                </td>
+                <td>
+                    <div class="btn-group">
+                        <a asp-controller="Admin" asp-action="EditUserGetRoleView" asp-route-doctorId="@item.DoctorId" class="btn waves-effect waves-light blue">Изменить роль</a>
+                    </div>
+                </td>
+        </tr>
+}
+    </tbody>
+</table>
+<div>
+    <a asp-action="Index">Вернуться</a>
+</div>

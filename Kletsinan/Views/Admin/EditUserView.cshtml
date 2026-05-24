@@ -1,0 +1,50 @@
+﻿@model Kletsinan.Models.UserEditModel
+
+@{
+    ViewData["Title"] = "EditUserView";
+}
+<h4>@ViewData["Title"]</h4>
+<hr />
+<div class="container">
+    <div class="">
+        <form asp-action="EditUserView">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group">
+                <label asp-for="UserId" class="control-label"></label>
+                <input readonly asp-for="UserId" class="form-control" />
+                <span asp-validation-for="UserId" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="UserName" class="control-label"></label>
+                <input asp-for="UserName" class="form-control" />
+                <span asp-validation-for="UserName" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Email" class="control-label"></label>
+                <input asp-for="Email" class="form-control" />
+                <span asp-validation-for="Email" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Phone" class="control-label"></label>
+                <input asp-for="Phone" class="form-control" />
+                <span asp-validation-for="Phone" class="text-danger"></span>
+            </div>
+            <div>
+                <label>Роли пользователя:</label>
+                @Html.EditorFor(x => x.RolesList)
+            </div>
+            <hr />
+            <div class="btn-group">
+                <div class="form-group">
+                    <input type="submit"
+                       value="Сохранить"
+                       class="btn green waves-effect" />
+                </div>
+                <a asp-action="ManageUsersView" class="btn grey">Отмена</a>
+            </div>
+        </form>
+    </div>
+</div>
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

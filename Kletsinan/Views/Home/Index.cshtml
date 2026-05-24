@@ -1,0 +1,79 @@
+﻿@{
+    ViewData["Title"] = "Клециан";
+}
+
+<div class="container">
+
+
+<div>
+    <hr />
+    <div class="section">
+        <h1 class="center-align">@ViewData["Title"]</h1>
+        <h5>О больнице</h5>
+        <p>
+            Наша больница, Kletsinan, предоставляет медицинские услуги и заботу о пациентах.
+            Готовы помочь вам в любой ситуации.
+        </p>
+        <p>
+            Стремимся к тому, чтобы каждый пациент получал индивидуальный подход и качественное лечение.
+        </p>
+    </div>
+</div>
+<div class="text-center">
+    <div class="card">
+            <div class="card-content">
+                <span class="card-title">Статистика</span>
+
+                <table class="highlight">
+                    <thead>
+                        <tr>
+                            <th>Наименование</th>
+                            <th>Количество</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <p class="black-text" asp-controller="Appointment">
+                                    Записей
+                                </p>
+                            </td>
+                            <td>@Model.AppointmentsCount</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <p class="black-text" asp-controller="Patient">
+                                    Пациентов
+                                </p>
+                            </td>
+                            <td>@Model.PatientsCount</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <a class="blue-text" asp-controller="Home" asp-action="Doctors">
+                                    Докторов
+                                </a>
+                            </td>
+                            <td>@Model.DoctorsCount</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+    </div>    
+</div>
+    <div class="section">
+        <h5>Наши услуги</h5>
+        <ul class="collection">
+            <li class="collection-item">Общие консультации</li>
+            <li class="collection-item">Специализированные обследования</li>
+            <li class="collection-item">Установка диагноза</li>
+            <li class="collection-item">Назначение лекарств</li>
+        </ul>
+    </div>
+    @if (!User.Identity.IsAuthenticated)
+    {
+        <a href="/Appointments/CreateAppointmentView" class="btn waves-effect waves-light blue">
+            Записать на приём
+        </a>
+    }
+</div>

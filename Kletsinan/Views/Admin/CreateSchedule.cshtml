@@ -1,0 +1,78 @@
+﻿@model Kletsinan.Models.CreateScheduleModel
+
+@{
+    ViewData["Title"] = "Создание расписания";
+
+    var russianDays = new Dictionary<DayOfWeek, string>
+    {
+        { DayOfWeek.Monday, "Понедельник" },
+        { DayOfWeek.Tuesday, "Вторник" },
+        { DayOfWeek.Wednesday, "Среда" },
+        { DayOfWeek.Thursday, "Четверг" },
+        { DayOfWeek.Friday, "Пятница" },
+        { DayOfWeek.Saturday, "Суббота" },
+        { DayOfWeek.Sunday, "Воскресенье" }
+    };
+}
+
+<div class="row">
+<div class="col s12 m10 offset-m1 l8 offset-l2">
+<div class="container">
+    <h4>@ViewData["Title"]</h4>
+    <form asp-action="CreateSchedule" method="post">
+        <div class="input-field">
+            <select asp-for="DoctorId" asp-items="Model.Doctors" ></select>
+            <label class="control-label">Врач</label>
+        </div>
+        <div class="row">
+            <div class="input-field col s12">
+                 <select asp-for="SelectedDays" multiple>
+                      @foreach (var day in russianDays)
+                      {
+                          <option value="@day.Key">@day.Value</option>
+                      }
+                 </select>
+                 <label>Выберите рабочие дни недели</label>
+            </div>
+        </div>
+        <div class="row">
+            <div class="input-field col s6">
+                <input type="time" asp-for="StartTime" />
+                <label class="control-label">Начало</label>
+            </div>
+            <div class="input-field col s6">
+                <input type="time" asp-for="EndTime" />
+                <label class="control-label">Конец</label>
+            </div>
+        </div>
+        <div class="row">
+              <div class="input-field col s12 m6">
+                  <input type="time" asp-for="LunchStart" id="lunch-start" />
+                  <label for="lunch-start" class="active">Обед с</label>
+              </div>
+              <div class="input-field col s12 m6">
+                   <input type="time" asp-for="LunchEnd" id="lunch-end" />
+                   <label for="lunch-end" class="active">Обед до</label>
+              </div>
+        </div>
+        <div class="input-field">
+            <input type="number" asp-for="SlotDuration" min="5" />
+            <label class="control-label">Длительность приёма (мин)</label>
+        </div>
+        <div class="btn-group">
+            <button type="submit" class="btn green waves-effect">Сохранить</button>
+            <a asp-action="Index" class="btn grey">Отмена</a>
+        </div>
+    </form>
+</div>
+</div>
+</div>
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        var elems = document.querySelectorAll('select');
+        M.FormSelect.init(elems, {});
+    });
+</script>

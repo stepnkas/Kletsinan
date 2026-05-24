@@ -1,0 +1,22 @@
+﻿@model Kletsinan.Models.UserSimpleModel
+
+@{
+    ViewData["Title"] = "Удаление пользователя";
+}
+
+<h4>@ViewData["Title"]</h4>
+
+<p>Вы уверены, что хотите удалить пользователя:</p>
+
+<ul>
+    <li><b>Email:</b> @Model.UserName</li>
+    <li><b>Роли:</b> @string.Join(", ", Model.RolesList)</li>
+</ul>
+
+<form asp-action="RemoveUserConfirmed" method="post">
+    <input type="hidden" name="userId" value="@Model.UserId" />
+    <div class="btn-group">
+        <button type="submit" class="btn red waves-effect">Удалить</button>
+        <a asp-action="ManageUsersView" class="btn btn-secondary">Отмена</a>
+    </div>
+</form>

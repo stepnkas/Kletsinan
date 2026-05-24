@@ -1,0 +1,65 @@
+﻿@model Kletsinan.Models.TestResultsModel
+
+@{
+    ViewData["Title"] = "Лабораторный тест";
+}
+<h4>@ViewData["Title"]</h4>
+<hr />
+<div class="row">
+    <div class="col s12 m8 l8 offset-l2">
+        <form asp-controller="Doctor" asp-action="EditTestLabView" enctype="multipart/form-data">
+            <div class="">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                <div class="form-group">
+                    <label asp-for="TestName" class="control-label">Название анализа</label>
+                    <input asp-for="TestName" class="form-control" readonly />
+                    <span asp-validation-for="TestName" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <label asp-for="ResultValue" class="control-label"></label>
+                    <textarea name="ResultValue" asp-for="ResultValue" class="materialize-textarea"></textarea>
+                    <span asp-validation-for="ResultValue" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <label asp-for="DateResult" class="control-label"></label>
+                    <input asp-for="DateResult" class="form-control" />
+                    <span asp-validation-for="DateResult" class="text-danger"></span>
+                </div>
+                <div class="btn-group">
+                    <div class="form-group">
+                        <input type="submit" value="Сохранить" class="btn green waves-effect" />
+
+                        <a asp-action="PatientLabs"
+                           asp-controller="Doctor"
+                           asp-route-patientId="@Model.PatientId"
+                           class="btn grey">
+                            Отмена
+                        </a>
+                    </div>
+                   
+                </div>
+            </div>
+            <div class="">
+                <div class="form-group">
+                    <label asp-for="TestResultsId" class="control-label"></label>
+                    <input type="hidden" asp-for="TestResultsId" class="form-control" />
+                    <input type="hidden" asp-for="AppointmentId" />
+                    <span asp-validation-for="TestResultsId" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <label asp-for="MedCardsId" class="control-label"></label>
+                    <input type="hidden" asp-for="MedCardsId" class="form-control" />
+                    <span asp-validation-for="MedCardsId" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <label asp-for="PatientId" class="control-label"></label>
+                    <input type="hidden" asp-for="PatientId" class="form-control" />
+                    <span asp-validation-for="PatientId" class="text-danger"></span>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

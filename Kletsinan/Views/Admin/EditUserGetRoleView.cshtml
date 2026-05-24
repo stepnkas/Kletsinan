@@ -1,0 +1,44 @@
+﻿@using Kletsinan.BlazorComponent
+@model Kletsinan.Models.UserGetRoleModel
+
+@{
+    ViewData["Title"] = "Привязать к учётной записи";
+}
+
+<h4>@ViewData["Title"]</h4>
+<hr />
+<div>
+    <div class="col">
+        <form asp-action="EditUserGetRoleView">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group">
+                <label asp-for="DoctorsId" class="control-label"></label>
+                <input readonly asp-for="DoctorsId" class="form-control" />
+                <span asp-validation-for="DoctorsId" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="FirstNameD" class="control-label"></label>
+                <input readonly asp-for="FirstNameD" class="form-control" />
+                <span asp-validation-for="FirstNameD" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="LastNameD" class="control-label"></label>
+                <input readonly asp-for="LastNameD" class="form-control" />
+                <span asp-validation-for="LastNameD" class="text-danger"></span>
+            </div>
+            <component type="typeof(UserBind)"
+                       render-mode="ServerPrerendered"
+                       param-DoctorId="@Model.DoctorsId" />
+            <div class="btn-group">
+                <div class="form-group">
+                    <input type="submit" value="Сохранить" class="btn green waves-effect" />
+                </div>
+                <a asp-action="AdminDoctorsView" class="btn grey">Отмена</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

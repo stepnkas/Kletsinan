@@ -1,0 +1,67 @@
+﻿@model Kletsinan.Models.PatientTimelineItemModelSimple
+
+@{
+    ViewData["Title"] = "Тайм-лайн пациента";
+}
+<h3>@ViewData["Title"]</h3>
+
+<h5>
+    @Model.FullName
+</h5>
+<hr />
+<div class="timeline">
+
+    @foreach (var item in Model.Items)
+    {
+        <div class="card mb-3 timeline-card">
+            @{
+                string color = item.Type switch
+                {
+                    "Приём" => "blue",
+                    "Анализ" => "orange",
+                    "Лечение" => "green",
+                    _ => "grey"
+                };
+            }
+            <div class="card-content">
+                <span class="new badge @color">
+                    @item.Type
+                </span>
+                <p>
+                    <b>Дата:</b>
+                    @item.Date.ToString("dd.MM.yyyy HH:mm")
+                </p>
+                <p>
+                    <b>Название:</b>
+                    @item.Title
+                </p>
+                <p>
+                    <b>Описание:</b>
+                    @item.Description
+                </p>
+            </div>
+
+            <div class="card-action">
+
+                @if (item.AppointmentId.HasValue)
+                {
+                    <a asp-action="StartAppointment"
+                       asp-controller="Doctor"
+                       asp-route-appointmentId="@item.AppointmentId"
+                       class="btn green">
+                        Открыть приём
+                    </a>
+                }
+                @if (item.MedicalRecordId.HasValue)
+                {
+                    <a asp-action="MedicalRecord"
+                       asp-controller="Doctor"
+                       asp-route-medicalRecordId="@item.MedicalRecordId"
+                       class="btn blue">
+                        ЭМК
+                    </a>
+                }
+            </div>
+        </div>
+    }
+</div>

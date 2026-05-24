@@ -1,0 +1,87 @@
+﻿@using Kletsinan.BuisnessLogic
+@using Kletsinan.Domains
+@using Kletsinan.Models
+@using Kletsinan.Abstract
+@inject ScheduleService Service
+@inject IRepository<Doctors, long> RepoDoctor
+
+<h5>Выбор врача и времени</h5>
+
+<div class="input-field">
+    <select @onchange="OnDoctorChanged" class="browser-default">
+        <option value="">Выберите врача</option>
+        @foreach (var d in doctors)
+        {
+            <option value="@d.DoctorsId">
+                @d.LastNameD @d.FirstNameD
+            </option>
+        }
+    </select>
+</div>
+
+<input type="date" @bind="date" @bind:after="Load" />
+
+@if (slots.Any())
+{
+    <div class="collection">
+        @foreach (var slot in slots)
+        {
+            <label class="collection-item">
+                <input type="radio"
+                       name="slot"
+                       value="@slot.Start"
+                       @onchange="() => SelectSlot(slot)"
+                       disabled="@slot.isBooked" />
+                <span>
+                    @slot.Start.ToString("HH:mm") - @slot.End.ToString("HH:mm")
+                </span>
+            </label>
+        }
+    </div>
+}
+@if (!slots.Any() && DoctorId != 0)
+{
+    <p>Врач не работает в этот день</p>
+}
+
+<input type="hidden" name="DoctorId" value="@DoctorId" />
+<input type="hidden" name="SelectedTime" value="@selectedTime" />
+
+@code {
+    private List<Doctors> doctors = new();
+    private List<TimeSlotModel> slots = new();
+
+    [Parameter] public long DoctorId { get; set; }
+
+    private DateTime date = DateTime.Today;
+    private DateTime? selectedTime;
+
+    protected override void OnInitialized()
+    {
+        doctors = RepoDoctor.GetAll()
+            .Where(x => x.Specialization == "Терапевт" && x.AppUserId != null)
+            .ToList();
+    }
+
+    void OnDoctorChanged(ChangeEventArgs e)
+    {
+        if (long.TryParse(e.Value?.ToString(), out var id))
+        {
+            DoctorId = id;
+            Load();
+        }
+    }
+
+    void Load()
+    {
+        if (DoctorId == 0)
+            return;
+
+        slots = Service.GetSlots(DoctorId, date);
+    }
+
+    void SelectSlot(TimeSlotModel slot)
+    {
+        selectedTime = slot.Start;
+    }
+}

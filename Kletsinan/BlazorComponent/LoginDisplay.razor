@@ -1,0 +1,48 @@
+﻿@using Kletsinan.Authorize
+@using Microsoft.AspNetCore.Identity
+
+@inject UserManager<AppUser> UserManager
+@inject NavigationManager Navigation
+
+<CascadingAuthenticationState> 
+<AuthorizeView>
+    <Authorized >
+        <li>
+            <a id="manage" class="dropdown-trigger black-text" href="#" data-target="user-dropdown">
+                @context.User.Identity?.Name
+            </a>
+        </li>
+
+            <li>
+                <a href="/Identity/Account/Manage">Профиль</a>
+            </li>
+            <li>
+                <a href="/Identity/Account/Logout?returnUrl=@Navigation.Uri" class="black-text">
+                    Выйти
+                </a>
+            </li>
+
+
+    </Authorized>
+
+    <NotAuthorized>
+        <li>
+            <a href="/Identity/Account/Register" class="black-text">
+                Регистрация
+            </a>
+        </li>
+        <li>
+            <a href="/Identity/Account/Login" class="black-text">
+                Вход
+            </a>
+        </li>
+    </NotAuthorized>
+</AuthorizeView>
+</CascadingAuthenticationState> 
+
+<!-- <CascadingAuthenticationState> -->
+
+@code{
+
+
+}

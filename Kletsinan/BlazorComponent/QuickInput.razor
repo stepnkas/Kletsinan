@@ -1,0 +1,88 @@
+﻿@using Kletsinan.BuisnessLogic
+@using Kletsinan.DataAccessLayer
+@using Kletsinan.Domains
+@using Kletsinan.EnumModel
+@inject DoctorService Service
+
+<textarea class="materialize-textarea" type="text" @bind="Text" @oninput="OnInput"></textarea>
+
+@if (suggestions.Any())
+{
+    <div class="collection">
+        @foreach (var s in suggestions)
+        {
+            <div class="collection-item">
+                <button type="button" @onclick="() => ApplyTemplate(s)">
+                    @s.Shortcut - @s.Name
+                </button>
+            </div>
+        }
+    </div>
+}
+
+@code {
+    [Parameter] public string Text { get; set; }
+    [Parameter] public EventCallback<string> TextChanged { get; set; }
+    [Parameter] public RecordType CurrentType { get; set; }
+    [Parameter] public int Index { get; set; }
+
+    [Inject] IJSRuntime JS { get; set; }
+
+    private List<MedicalTemplate> suggestions = new();
+    private CancellationTokenSource _cts;
+
+    private async Task OnInput(ChangeEventArgs e)
+    {
+        Text = e.Value?.ToString();
+        _cts?.Cancel();
+        _cts = new CancellationTokenSource();
+
+        try
+        {
+            await Task.Delay(250, _cts.Token);
+
+            var words = Text.Split(new[] { ' ', '\n', '\r' }, StringSplitOptions.RemoveEmptyEntries);
+
+            var lastWord = words.LastOrDefault();
+            if (!string.IsNullOrWhiteSpace(lastWord) && lastWord.Length > 1)
+            {
+                suggestions = Service.SearchMedicalTemplate(lastWord);
+            }
+            else
+            {
+                suggestions.Clear();
+            }
+
+            await TextChanged.InvokeAsync(Text);
+            await JS.InvokeVoidAsync("setHiddenValue", Index, Text);
+            StateHasChanged();
+        }
+        catch (TaskCanceledException) { }
+    }
+
+    private async Task ApplyTemplate(MedicalTemplate template)
+    {
+        var item = template.Items.FirstOrDefault(x => x.Type == CurrentType);
+        if (item != null)
+        {
+            var words = Text.Split(' ').ToList();
+            if (words.Any())
+            {
+                words[words.Count - 1] = item.Content;
+                Text = string.Join(" ", words);
+            }
+        }
+
+        suggestions.Clear();
+        await TextChanged.InvokeAsync(Text);
+        await JS.InvokeVoidAsync("setHiddenValue", Index, Text);
+        StateHasChanged();
+    }
+
+}
+<script>
+    window.setHiddenValue = (index, value) => {
+        const el = document.getElementById("hidden_" + index);
+        if (el) el.value = value;
+    }
+</script>

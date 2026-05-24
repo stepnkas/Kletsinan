@@ -1,0 +1,84 @@
+﻿@model IEnumerable<Kletsinan.Models.AppointmentSimpleModel>
+
+@{
+    ViewData["Title"] = "Дневник врача";
+}
+
+<h3>@ViewData["Title"]</h3>
+<p>
+    <a asp-controller="Appointments" asp-action="CreateAppointmentView" class="btn waves-effect waves-light blue">Создать направление к врачу</a>
+</p>
+
+<date-pagination dates="ViewBag.Dates"
+                 active="ViewBag.ActiveDate"
+                 action="Index"
+                 controller="Doctor">
+</date-pagination>
+
+<table class="striped">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.AppointmentId)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.DataAppointment)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.PatientName)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>    
+                <td>
+                    @Html.DisplayFor(modelItem => item.AppointmentId)
+                </td>
+                <td>
+                    @item.DataAppointment.ToString("HH:mm")
+                </td>
+                <td>
+                    @item.PatientName
+                </td>
+                <td>
+                    <div class="btn-group">
+                        @if (item.Status == "Запланирован")
+                        {
+                            <a class="btn green"
+                               asp-action="StartAppointment"
+                               asp-route-appointmentId="@item.AppointmentId">
+                                Оказать
+                            </a>
+                        }
+                        else if (item.Status == "В процессе")
+                        {
+                            <a class="btn-group"
+                               asp-action="StartAppointment"
+                               asp-route-appointmentId="@item.AppointmentId">
+                                Продолжить
+                            </a>
+                        }
+                        else if (item.Status == "Завершён")
+                        {
+                            <a class="btn-group"
+                               asp-action="StartAppointment"
+                               asp-route-appointmentId="@item.AppointmentId">
+                                Редактировать
+                            </a>
+                        }
+                    </div>
+                </td>
+                <td>
+                    <a asp-action="DownloadPdfAppo"
+                       asp-route-appointmentId="@item.AppointmentId"
+                       class="btn blue">
+                        Скачать PDF
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

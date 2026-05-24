@@ -1,0 +1,95 @@
+﻿@using Kletsinan.Models
+@using Kletsinan.BuisnessLogic
+
+@inject DoctorService Service
+@inject NavigationManager Navigation
+
+<div class="container">
+
+    <h5>История пациентов</h5>
+
+    <div class="input-field">
+
+        <input type="text"
+               @bind="searchTerm"
+               @bind:event="oninput"
+               placeholder="Введите фамилию пациента" />
+
+    </div>
+    @if (patients.Any())
+    {
+        <table class="striped highlight">
+
+            <thead>
+                <tr>
+                    <th>Пациент</th>
+                    <th>Email</th>
+                    <th>Возраст</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+
+                @foreach (var p in patients)
+                {
+                    <tr>
+                        <td>
+                            @p.LastNameP @p.FirstNameP
+                        </td>
+                        <td>@p.EmailP</td>
+                        <td>@p.Age</td>
+                        <td>
+                            <div class="btn-group">
+                                <a href="/Doctor/PatientCard?patientId=@p.PatientId"
+                                   class="btn blue">
+
+                                    ЭМК
+                                </a>
+
+                                <a href="/Doctor/PatientLabs?patientId=@p.PatientId"
+                                   class="btn blue">
+
+                                    Анализы
+                                </a>
+
+                                <a href="/Doctor/Timeline?patientId=@p.PatientId"
+                                   class="btn blue">
+                                    Тайм-лайн
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</div>
+
+@code {
+
+    private string _searchTerm = "";
+    private string searchTerm
+    {
+        get => _searchTerm;
+
+        set
+        {
+            _searchTerm = value;
+
+            _ = Search();
+        }
+    }
+    private List<PatientSimpleModel> patients = new();
+
+    protected override void OnInitialized()
+    {
+        patients = Service.GetTodayPatients();
+    }
+    private async Task Search()
+    {
+        patients =
+            await Service.SearchPatientsBlazor(searchTerm);
+
+        StateHasChanged();
+    }
+}

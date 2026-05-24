@@ -1,0 +1,150 @@
+﻿@using Kletsinan.BuisnessLogic
+@using Kletsinan.Domains
+@using Kletsinan.Models
+@inject DoctorService Service
+
+<input type="button" class="btn blue" @onclick="Open" value=">Добавить назначение" />
+@if (isOpen)
+{
+    <div class="card p-3">
+
+        <input @bind="search"
+               @oninput="SearchService"
+               placeholder="Поиск услуги"
+               class="input-field" />
+
+        @if (results.Any())
+        {
+            <ul class="collection">
+                @foreach (var s in results)
+                {
+                    <li class="collection-item"
+                        style="cursor:pointer"
+                        @onclick="() => SelectService(s)">
+                        @s.Name
+                    </li>
+                }
+            </ul>
+        }
+
+        <hr />
+
+        <select class="browser-default"
+                @bind="TargetDoctorId"
+                @bind:after="LoadSlots">
+            <option value="">Врач</option>
+            @foreach (var d in Doctors)
+            {
+                <option value="@d.DoctorsId">
+                    @d.LastNameD @d.FirstNameD - @d.Specialization
+                </option>
+            }
+        </select>
+
+        <input type="date"
+               @bind="SelectedDate"
+               @bind:after="LoadSlots" />
+
+        <div class="row">
+            <div class="col s12">
+                @if (Slots.Any())
+                {
+                    <h6>Доступное время:</h6>
+                    <div style="display: flex; flex-wrap: wrap; gap: 12px 20px;">
+                        @foreach (var slot in Slots)
+                        {
+                            <label style="display: inline-block; min-width: 110px;">
+                                <input class="with-gap"
+                                       name="appointmentSlotsGroup" 
+                                       type="radio"
+                                       disabled="@slot.isBooked"
+                                       checked="@(slot == SelectedSlot)"
+                                       @onchange="() => SelectSlot(slot)" 
+                                 />
+                                <span style="font-weight: 500; color: @(slot.isBooked ? "#b0bec5" : "#26a69a");">
+                                    @slot.Start.ToString("HH:mm") - @slot.End.ToString("HH:mm")
+                                </span>
+                            </label>
+                        }
+                    </div>
+                }
+                else if (TargetDoctorId != null)
+                {
+                    <p style="margin: 0;">Нет доступных слотов на выбранную дату.</p>
+                }
+            </div>
+        </div>
+
+        <input type="button" class="btn green" @onclick="Save" value="Назначить" />
+
+        <input type ="button" class="btn grey" @onclick ="Close" value="Отмена" />
+    </div>
+}
+
+@code {
+    [Parameter] public long PatientId { get; set; }
+    [Parameter] public long MedicalRecordId { get; set; }
+
+    private List<TimeSlotModel> Slots = new();
+    private TimeSlotModel SelectedSlot;
+
+    void SelectSlot(TimeSlotModel slot)
+    {
+        SelectedSlot = slot;
+    }
+
+    private bool isOpen;
+    private string search;
+
+    private List<Service> results = new();
+    private List<Doctors> Doctors = new();
+
+    private long? SelectedServiceId;
+    private long? TargetDoctorId;
+    private DateTime SelectedDate = DateTime.Now;
+
+    protected override void OnInitialized()
+    {
+        Doctors = Service.GetDoctors();
+    }
+
+    void Open() => isOpen = true;
+    void Close() => isOpen = false;
+
+    void SearchService(ChangeEventArgs e)
+    {
+        search = e.Value?.ToString();
+        results = Service.SearchService(search);
+    }
+
+    void SelectService(Service s)
+    {
+        SelectedServiceId = s.ServiceId;
+        search = s.Name;
+        results.Clear();
+    }
+
+    void LoadSlots()
+    {
+        if (TargetDoctorId == null) return;
+
+        Slots = Service.GetSlots(TargetDoctorId.Value, SelectedDate);
+    }
+
+    void Save()
+    {
+        if (SelectedServiceId is null || SelectedSlot is null) return;
+
+        Service.CreateServiceAppointment(
+            SelectedServiceId.Value,
+            TargetDoctorId,
+            SelectedSlot.ScheduleId,
+            PatientId,
+            MedicalRecordId,
+            SelectedSlot.Start,
+            SelectedSlot.End
+        );
+
+        isOpen = false;
+    }
+}

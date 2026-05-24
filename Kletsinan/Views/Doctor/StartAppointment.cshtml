@@ -1,0 +1,179 @@
+﻿@using Kletsinan.BlazorComponent
+@using Kletsinan.EnumModel
+@using Microsoft.AspNetCore.Components
+@model Kletsinan.Models.AppointmentsModel
+
+@{
+    ViewData["Title"] = "Приём пациента";
+
+    var serviceConclusionDetail = Model.Details.FirstOrDefault(x => (int)x.Type == 100);
+}
+<h4>@ViewData["Title"]</h4>
+<hr />
+<div class="row">
+    <p><b>Пациент:</b> @Model.FullNameP</p>
+    <p><b>Врач:</b> @Model.FullNameD</p>
+    <p><b>Жалобы:</b> @Model.Complaint</p>
+</div>
+<div class="row">
+<form asp-action="FinishAppointment">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <input type="hidden" asp-for="AppointmentsId" />
+    <input type="hidden" asp-for="ServiceId" />
+
+        @for (int i = 0; i < Model.Details.Count; i++)
+        {
+            if ((int)Model.Details[i].Type == 100) continue;
+
+            <div class="input-field">
+                <label>@Model.Details[i].Type</label>
+
+                <component type="typeof(QuickInput)"
+                           render-mode="ServerPrerendered"
+                           param-Text="@Model.Details[i].Content"
+                           param-TextChanged="@(EventCallback.Factory.Create<string>(this, v => Model.Details[i].Content = v))"
+                           param-CurrentType="@Model.Details[i].Type"
+                           param-Index="@i"
+                           />
+
+                <input type="hidden" name="Details[@i].Type" value="@Model.Details[i].Type" />
+                <input type="hidden" id="hidden_@i" name="Details[@i].Content" />
+                <input type="hidden" name="Details[@i].TemplateId" value="@Model.Details[i].TemplateId" />
+            </div>
+        }
+        @if (!Model.ServiceId.HasValue)
+        {
+            <div class="input-field">
+                <component type="typeof(PrescriptionEditor)"
+                render-mode="ServerPrerendered"
+                param-MedicalRecordId="@Model.MedicalRecordId" 
+                />
+            </div>
+            <div class="input-field">
+                <component type="typeof(ServiceEditor)"
+                render-mode="ServerPrerendered"
+                param-PatientId="@Model.PatientId"
+                param-MedicalRecordId="@Model.MedicalRecordId"
+                />
+            </div>
+            <div class="switch mb-3">
+                <label>
+                    Нет назначения
+                    <input type="checkbox" id="NeedPrescription" @(Model.Status == "Завершён" ? "disabled" : "")>
+                    <span class="lever"></span>
+                    Назначить лечение
+                </label>
+            </div>
+            <div id="PrescriptionBlock" class="card-panel blue lighten-5" style="display:@(Model.Prescriptions != null && Model.Prescriptions.Any(p => !string.IsNullOrEmpty(p.MedicationName)) ? "block": "none");">
+
+                <h5>Назначение лекарств</h5>
+
+                @if (Model.Prescriptions == null || !Model.Prescriptions.Any())
+                {
+                    Model.Prescriptions = new List<PrescriptionModel>
+                        {
+                        new PrescriptionModel()
+                        };
+                }
+                @for (int i = 0; i < Model.Prescriptions.Count; i++)
+                {
+                    <div class="card p-2 mb-2">
+                        <div class="input-field">
+                            <input name="Prescriptions[@i].MedicationName" value="@Model.Prescriptions[i].MedicationName" />
+
+                            <label class="active">
+                                Лекарство
+                            </label>
+                        </div>
+                        <div class="input-field">
+                            <input name="Prescriptions[@i].Dosage" value="@Model.Prescriptions[i].Dosage" />
+
+                            <label class="active">
+                                Дозировка
+                            </label>
+                        </div>
+                        <div class="input-field">
+                            <input name="Prescriptions[@i].Frequency"
+                                   value="@Model.Prescriptions[i].Frequency" />
+
+                            <label class="active">
+                                Частота приёма
+                            </label>
+                        </div>
+                        <div class="input-field">
+                            <input name="Prescriptions[@i].Duration" value="@Model.Prescriptions[i].Duration" />
+
+                            <label class="active">
+                                Длительность
+                            </label>
+                        </div>
+                    </div>
+                }
+            </div>
+            @if (Model.Status == "Завершён")
+            {
+                <div class="mt-2">
+                    <a asp-action="DownloadPrescriptionPdf"
+                       asp-controller="Doctor"
+                       asp-route-appointmentId="@Model.AppointmentsId"
+                       class="btn blue waves-effect waves-light">
+                        Печать назначений
+                    </a>
+                </div>
+            }
+        }
+        else
+        {
+            <div class="card-panel green lighten-5">
+                <h5 class="green-text text-darken-3">
+                    Протокол услуги: @Model.ServiceName
+                </h5>
+                <p class="grey-text text-darken-2">
+                    Данный приём создан на основании направления. Заполните данные о прохождении процедуры.
+                </p>
+                <div class="row">
+                    <div class="input-field col s12 m6">
+                        <input type="text" id="execution_date" name="ServiceExecutionDate"
+                               value="@DateTime.Now.ToString("dd.MM.yyyy HH:mm")" readonly class="validate" />
+                        <label for="execution_date" class="active">Дата и время выполнения назначения</label>
+                    </div>
+                    <div class="input-field col s12 m6">
+                        <input type="text" id="service_status" name="ServiceFinalStatus" value="Выполнено полностью" class="validate" />
+                        <label for="service_status" class="active">Статус/Результат выполнения</label>
+                    </div>
+                    <div class="input-field col s12">
+                        <textarea id="service_conclusion" name="ServiceConclusion" class="materialize-textarea" placeholder="Описание"></textarea>
+                        <label for="service_conclusion" class="active">Медицинское заключение по услуге</label>
+                    </div>
+                </div>
+            </div>
+        }
+        <div>
+        <component type="typeof(DiagnosisSearch)" render-mode="ServerPrerendered" param-MedicalRecordId="@Model.MedicalRecordId" />
+        </div>
+   
+        <div class="btn-group">
+            <button class="btn green waves-effect">@(Model.Status == "Завершён" ? "Сохранить изменения" : "Завершить приём")</button>
+            <a asp-action="Index" class="btn grey">Вернуться</a>
+        </div>
+    </form>
+</div>
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+
+    <script>
+        document.getElementById("NeedTest").addEventListener("change", function () {
+            document.getElementById("TestBlock").style.display =
+                this.checked ? "block" : "none";
+        });
+    </script>
+    <script>
+        document.getElementById("NeedPrescription")
+            .addEventListener("change", function () {
+
+            document.getElementById("PrescriptionBlock")
+                .style.display = this.checked ? "block" : "none";
+        });
+    </script>
+}

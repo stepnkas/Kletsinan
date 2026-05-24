@@ -1,0 +1,164 @@
+﻿@using Kletsinan.BuisnessLogic
+@using Kletsinan.Domains
+@using Kletsinan.Models
+@inject DoctorService Service
+
+<div class="input-field">
+    <input type="text" @bind="searchTerm" @oninput="OnInput" placeholder="Поиск диагноза (код или название)" />
+</div>
+
+@if (selected.Any())
+{
+    <h6>Выбранные диагнозы:</h6>
+    <ul class="collection">
+        @foreach (var d in selected)
+        {
+            <li class="collection-item">
+                @d.Code - @d.Name
+                <div class="col s3">
+                    <input type="button" class="secondary-content btn-flat red-text"
+                           @onclick="() => Remove(d)" value="X" />
+                </div>
+            </li>
+        }
+    </ul>
+}
+
+@if (results.Any())
+{
+    <ul class="collection">
+        @foreach (var d in results)
+        {
+            <li class="collection-item" @onclick="() => AddDiagnosis(d)">
+                <b>@d.Code</b> - @d.Name
+            </li>
+        }
+    </ul>
+}
+@if (!results.Any() && string.IsNullOrWhiteSpace(searchTerm))
+{
+    <ul class="collection">
+        @foreach (var node in tree)
+        {
+            @RenderNode(node)
+        }
+    </ul>
+}
+
+
+
+@foreach (var d in selected)
+{
+    <input type="hidden" name="DiagnosisIds" value="@d.DiagnosisId" />
+}
+
+@code {
+    [Parameter] public long MedicalRecordId { get; set; }
+
+    private string searchTerm;
+    private List<Diagnosis> results = new();
+    private List<Diagnosis> selected = new();
+    private List<DiagnosisNode> tree = new();
+
+    private CancellationTokenSource _cts;
+
+    protected override void OnInitialized()
+    {
+        var all = Service.GetAllDiagnosis();
+        BuildTree(all);
+
+        if (MedicalRecordId != 0)
+        {
+            selected = Service.GetDiagnosesForRecord(MedicalRecordId);
+        }
+    }
+
+    RenderFragment RenderNode(DiagnosisNode node) => builder =>
+    {
+        int seq = 0;
+
+        builder.OpenElement(seq++, "li");
+        builder.AddAttribute(seq++, "class", "collection-item");
+
+        if (node.Children.Any())
+        {
+            builder.OpenElement(seq++, "button");
+            builder.AddAttribute(seq++, "type", "button");
+            builder.AddAttribute(seq++, "onclick", EventCallback.Factory.Create(this, () => node.IsExpanded = !node.IsExpanded));
+            builder.AddContent(seq++, node.IsExpanded ? "▼" : "▶");
+            builder.CloseElement();
+        }
+
+        builder.OpenElement(seq++, "span");
+        builder.AddAttribute(seq++, "style", "cursor:pointer; margin-left:5px;");
+        builder.AddAttribute(seq++, "onclick", EventCallback.Factory.Create(this, () => AddDiagnosis(node.Data)));
+        builder.AddContent(seq++, $"{node.Data.Code} - {node.Data.Name}");
+        builder.CloseElement();
+
+        if (node.IsExpanded && node.Children.Any())
+        {
+            builder.OpenElement(seq++, "ul");
+            builder.AddAttribute(seq++, "style", "margin-left:20px;");
+
+            foreach (var child in node.Children)
+            {
+                builder.AddContent(seq++, RenderNode(child));
+            }
+
+            builder.CloseElement();
+        }
+
+        builder.CloseElement();
+    };
+
+    private void BuildTree(List<Diagnosis> all)
+    {
+        var dict = all.ToDictionary(x => x.Code, x => new DiagnosisNode { Data = x });
+
+        foreach (var node in dict.Values)
+        {
+            if (!string.IsNullOrEmpty(node.Data.ParentCode) &&
+                dict.ContainsKey(node.Data.ParentCode))
+            {
+                dict[node.Data.ParentCode].Children.Add(node);
+            }
+        }
+
+        tree = dict.Values
+            .Where(x => string.IsNullOrEmpty(x.Data.ParentCode))
+            .ToList();
+    }
+
+    private async Task OnInput(ChangeEventArgs e)
+    {
+        searchTerm = e.Value?.ToString();
+
+        _cts?.Cancel();
+        _cts = new CancellationTokenSource();
+
+        try
+        {
+            await Task.Delay(300, _cts.Token);
+            results = Service.SearchDiagnosis(searchTerm);
+            StateHasChanged();
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"ошибка поиска: {ex.Message}");
+        }
+    }
+
+    private void AddDiagnosis(Diagnosis d)
+    {
+        if (!selected.Any(x => x.DiagnosisId == d.DiagnosisId))
+            selected.Add(d);
+
+        searchTerm = "";
+        results.Clear();
+    }
+
+    private void Remove(Diagnosis d)
+    {
+        selected.Remove(d);
+    }
+}

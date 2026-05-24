@@ -1,0 +1,28 @@
+﻿@model Kletsinan.Models.EditMedicalDetailModel
+
+<h4>Редактирование ЭМК</h4>
+
+<form asp-action="EditMedicalDetail" asp-controller="Doctor" method="post">
+
+    <input type="hidden" asp-for="MedRecDetId" />
+
+    <input type="hidden" asp-for="PatientId" />
+
+    <div class="input-field">
+
+        <input asp-for="Type" readonly />
+    </div>
+
+    <div class="input-field">
+        <textarea asp-for="Content"
+                  class="materialize-textarea">
+        </textarea>
+    </div>
+    <button class="btn green">
+        Сохранить
+    </button>
+    <a asp-action="PatientCard" asp-route-patientId="@Model.PatientId" class="btn grey">
+        Отмена
+    </a>
+
+</form>

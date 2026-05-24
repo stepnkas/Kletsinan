@@ -1,0 +1,84 @@
+﻿@model Kletsinan.Models.DoctorModel
+
+@{
+    ViewData["Title"] = "Информация о докторе";
+}
+<h4>@ViewData["Title"]</h4>
+<hr />
+<div class="row">
+    <div class="col s12 m8 l8 offset-l2">
+        <form asp-controller="Admin" asp-action="EditDoctorView" enctype="multipart/form-data">
+            <div class="col s6">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                <div class="form-group">
+                    <label asp-for="DoctorId" class="control-label"></label>
+                    <input readonly asp-for="DoctorId" class="form-control" />
+                    <span asp-validation-for="DoctorId" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <label asp-for="FirstNameD" class="control-label"></label>
+                    <input asp-for="FirstNameD" class="form-control" />
+                    <span asp-validation-for="FirstNameD" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <label asp-for="LastNameD" class="control-label"></label>
+                    <input asp-for="LastNameD" class="form-control" />
+                    <span asp-validation-for="LastNameD" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <label asp-for="MiddleNameD" class="control-label"></label>
+                    <input asp-for="MiddleNameD" class="form-control" />
+                    <span asp-validation-for="MiddleNameD" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <label asp-for="Specialization" class="control-label"></label>
+                    <input asp-for="Specialization" class="form-control" />
+                    <span asp-validation-for="Specialization" class="text-danger"></span>
+                </div>
+                <div class="btn-group">
+                    <div class="form-group">
+                        <input type="submit" value="Сохранить" class="btn green waves-effect" />
+                    </div>
+                    <a asp-action="AdminDoctorsView" class="btn grey">Отмена</a>
+                </div>
+            </div>
+            <div class="col s6">
+                <div class="form-group">
+                    <img id="ShowImage"
+                         width="400"
+                         src="~/@Model.ImageSrc" />
+                </div>
+                <div class="form-group">
+                    <label asp-for="ImageUrl" class="control-label"></label>
+                    <input readonly asp-for="ImageUrl" class="form-control" />
+                </div>
+                <input type="file"
+                       data-val="false"
+                       asp-for="FileImage"
+                       accept="image/*" />
+            </div>
+        </form>
+    </div>
+</div>
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+    <script>
+        $(document).ready(function () {
+            $('#FileImage').change(function () {
+                LoadImage(this);
+            });
+
+            function LoadImage(input) {
+                if (input.files && input.files[0]) {
+                    var reader = new FileReader();
+                    reader.onload = function (e) {
+                        $('#ShowImage').attr('src', e.target.result)
+                    }
+                    reader.readAsDataURL(input.files[0]);
+                }
+            }
+        });
+    </script>
+}

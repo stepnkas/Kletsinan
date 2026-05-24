@@ -1,0 +1,28 @@
+﻿@using Kletsinan.Authorize
+@using Microsoft.AspNetCore.Identity
+
+@inject SignInManager<AppUser> SignInManager
+@inject UserManager<AppUser> UserManager
+
+<ul class="right hide-on-med-and-down">
+    @if (SignInManager.IsSignedIn(User))
+    {
+        <li class="">
+            <a id="manage" class="black-text" asp-area="Identity" asp-page="/Account/Manage/Index" title="Manage">Привет @UserManager.GetUserName(User)</a>
+        </li>
+        <li class="">
+            <form id="logoutForm" class="form-inline" asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="@Url.Action("Index", "Home", new { area = "" })">
+                <button id="logout" type="submit" class="btn btn-link black-text border-0">Выйти</button>
+            </form>
+        </li>
+    }
+    else
+    {
+        <li class="">
+            <a class="black-text" id="register" asp-area="Identity" asp-page="/Account/Register">Зарегистрироваться</a>
+        </li>
+        <li class="">
+            <a class="black-text" id="login" asp-area="Identity" asp-page="/Account/Login">Войти в систему</a>
+        </li>
+    }
+</ul>

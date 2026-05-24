@@ -1,0 +1,122 @@
+﻿@using Kletsinan.BuisnessLogic
+@using Kletsinan.Domains
+@inject DoctorService Service
+
+<input type="button" class="btn blue" @onclick="Open" value=">Назначить лаб. исследование" />
+
+@if (isOpen)
+{
+    <div class="card">
+        <div>
+            <input @bind="search" @oninput="SearchLab" placeholder="Поиск анализа" />
+
+            @if (results.Any())
+            {
+                <ul>
+                    @foreach (var l in results)
+                    {
+                        <li @onclick="() => SelectLab(l)">
+                        @l.Name
+                        </li>
+                    }
+                </ul>
+            }
+        </div>
+        
+        <div>
+            <input @bind="Comment" placeholder="Комментарий" />
+        </div>
+
+        <input type="button" class="btn green" @onclick="Save" value="Назначить" />
+
+        <input type="button" class="btn grey" @onclick="Close" value="Отмена" />
+    </div>
+}
+@if (assignedTests.Any())
+{
+    <div class="mt-4">
+        <h6>Назначенные анализы (текущий приём)</h6>
+        <table class="striped">
+            <thead>
+                <tr>
+                    <th>Название</th>
+                    <th>Статус</th>
+                    <th>Печать</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var t in assignedTests)
+                {
+                    <tr>
+                        <td>@t.TestName</td>
+                        <td><span>@t.Status</span></td>
+                        <td>
+                            <a href="/Doctor/DownloadPdfForLabTest?testResultId=@t.TestResultsId"
+                               target="_blank"
+                               class="btn-small blue">
+                                Печать направления
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+
+@code {
+    [Parameter] public long MedicalRecordId { get; set; }
+
+    private List<TestResults> assignedTests = new();
+
+    private bool isOpen = false;
+    private long? SelectedLabId;
+    private string? SelectedLabName;
+    private string Comment;
+
+    private string search;
+    private List<LabTest> results = new();
+
+    private List<LabTest> Labs = new();
+
+    private void SearchLab(ChangeEventArgs e)
+    {
+        search = e.Value?.ToString();
+        results = Service.SearchLab(search);
+    }
+
+    private void SelectLab(LabTest lab)
+    {
+        SelectedLabId = lab.LabTestId;
+        SelectedLabName = lab.Name;
+        search = lab.Name;
+        results.Clear();
+    }
+
+    private void RefreshLabs()
+    {
+        assignedTests = Service.GetTestsByRecordId(MedicalRecordId);
+    }
+
+    protected override void OnInitialized()
+    {
+        Labs = Service.GetAllLabTests();
+        RefreshLabs();
+    }
+
+    void Open() => isOpen = true;
+    void Close() => isOpen = false;
+
+    void Save()
+    {
+        if (SelectedLabId != null)
+        {
+            Service.AddLabTest(SelectedLabId, MedicalRecordId, SelectedLabName);
+
+            isOpen = false;
+            search = "";
+            RefreshLabs();
+            StateHasChanged();
+        }
+    }
+}

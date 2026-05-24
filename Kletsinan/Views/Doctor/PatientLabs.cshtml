@@ -1,0 +1,66 @@
+﻿@model Kletsinan.Models.PatientLabHistoryViewModel
+
+@{
+    ViewData["Title"] = "Лабораторные исследования";
+}
+
+<h4>@ViewData["Title"]</h4>
+
+<h5>@Model.FullName</h5>
+
+<div class="card p-3 mt-4">
+
+    <h5>
+        Назначенные лабораторные исследования
+    </h5>
+    <table class="striped">
+
+        <thead>
+            <tr>
+                <th>Название</th>
+                <th>Дата результата</th>
+                <th>Статус</th>
+                <th>Действия</th>
+            </tr>
+        </thead>
+        <tbody>
+
+            @foreach (var t in Model.Tests)
+            {
+                <tr>
+                    <td>@t.TestName</td>
+                    <td>
+                        @t.DateResult?.ToString("dd.MM.yyyy")
+                    </td>
+                    <td>
+
+                    <span class="chip @(t.Status == "Готово" ? "green white-text" : "orange white-text")">
+                        @t.Status
+                    </span>
+                    </td>
+                    <td>
+                        <div class="btn-group">
+
+                        @if (t.Status == "Назначен")
+                            {
+                                <a asp-action="EditTestLabView"
+                                   asp-route-trId="@t.TestResultsId"
+                                   asp-route-patientId="@Model.PatientId"
+                                   class="btn-small orange">
+
+                                    Результат
+                                </a>
+                            }
+                            <a asp-action="DownloadLabProtocol"
+                               asp-route-trId="@t.TestResultsId"
+                               class="btn-small blue">
+
+                                Протокол PDF
+                            </a>
+                        </div>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

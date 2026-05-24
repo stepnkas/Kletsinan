@@ -1,0 +1,67 @@
+﻿@model IEnumerable<Kletsinan.Models.UserSimpleModel>
+
+@{
+    ViewData["Title"] = "Управление Пользователями";
+}
+
+<h4>@ViewData["Title"]</h4>
+
+<table class="table table-hover">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.UserId)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.UserName)
+            </th>
+            <th>
+                Роли
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>
+                    @Html.DisplayFor(modelItem => item.UserId)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.UserName)
+                </td>
+                <td>
+                    <ul>
+                        @foreach (var roleName in item.RolesList)
+                        {
+                            <li> @roleName </li>
+                        }
+                    </ul>
+                </td>
+                <td>
+                    <div class="btn-group">
+                        <a class="btn waves-effect waves-light blue"
+                           asp-route-userId="@item.UserId"
+                           asp-controller="Admin"
+                           asp-action="EditUserView">
+                            Изменить
+                        </a>
+                        <a class="btn waves-effect waves-light red"
+                           asp-route-userId="@item.UserId"
+                           asp-controller="Admin"
+                           asp-action="RemoveUserView">
+                            Удалить
+                        </a>
+                    </div>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+<a asp-action="Index" class="btn grey">Вернуться</a>
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

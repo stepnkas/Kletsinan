@@ -1,0 +1,2270 @@
+[
+  {
+    "Name": "Биохимические исследования",
+    "Level": 1,
+    "IsCategory": true,
+    "ParentName": "Анализы",
+    "Url": null
+  },
+  {
+    "Name": "Глюкоза и метаболиты углеводного обмена",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Биохимические исследования",
+    "Url": null
+  },
+  {
+    "Name": "Белки и аминокислоты",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Биохимические исследования",
+    "Url": null
+  },
+  {
+    "Name": "Желчные пигменты и кислоты",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Биохимические исследования",
+    "Url": null
+  },
+  {
+    "Name": "Липиды",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Биохимические исследования",
+    "Url": null
+  },
+  {
+    "Name": "Ферменты",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Биохимические исследования",
+    "Url": null
+  },
+  {
+    "Name": "Маркеры функции почек",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Биохимические исследования",
+    "Url": null
+  },
+  {
+    "Name": "Неорганические вещества/электролиты:",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Биохимические исследования",
+    "Url": null
+  },
+  {
+    "Name": "Витамин А",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Биохимические исследования",
+    "Url": null
+  },
+  {
+    "Name": "Витамин В",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Биохимические исследования",
+    "Url": null
+  },
+  {
+    "Name": "Витамин Д",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Биохимические исследования",
+    "Url": null
+  },
+  {
+    "Name": "Витамин Е",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Биохимические исследования",
+    "Url": null
+  },
+  {
+    "Name": "Витамин К",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Биохимические исследования",
+    "Url": null
+  },
+  {
+    "Name": "Витамин С",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Биохимические исследования",
+    "Url": null
+  },
+  {
+    "Name": "Ненасыщенные жирные кислоты",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Биохимические исследования",
+    "Url": null
+  },
+  {
+    "Name": "Белки, участвующие в обмене железа",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Биохимические исследования",
+    "Url": null
+  },
+  {
+    "Name": "Кардиоспецифичные белки",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Биохимические исследования",
+    "Url": null
+  },
+  {
+    "Name": "Маркёры воспаления",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Биохимические исследования",
+    "Url": null
+  },
+  {
+    "Name": "Маркёры метаболизма костной ткани и остеопороза",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Биохимические исследования",
+    "Url": null
+  },
+  {
+    "Name": "Маркеры оксидативного стресса",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Биохимические исследования",
+    "Url": null
+  },
+  {
+    "Name": "Специфические белки",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Биохимические исследования",
+    "Url": null
+  },
+  {
+    "Name": "Гормональные исследования",
+    "Level": 1,
+    "IsCategory": true,
+    "ParentName": "Анализы",
+    "Url": null
+  },
+  {
+    "Name": "Гематологические исследования",
+    "Level": 1,
+    "IsCategory": true,
+    "ParentName": "Анализы",
+    "Url": null
+  },
+  {
+    "Name": "Иммунологические исследования",
+    "Level": 1,
+    "IsCategory": true,
+    "ParentName": "Анализы",
+    "Url": null
+  },
+  {
+    "Name": "Аллергологические исследования",
+    "Level": 1,
+    "IsCategory": true,
+    "ParentName": "Анализы",
+    "Url": null
+  },
+  {
+    "Name": "Исследования партнеров",
+    "Level": 1,
+    "IsCategory": true,
+    "ParentName": "Анализы",
+    "Url": null
+  },
+  {
+    "Name": "Маркеры аутоиммунных заболеваний",
+    "Level": 1,
+    "IsCategory": true,
+    "ParentName": "Анализы",
+    "Url": null
+  },
+  {
+    "Name": "Онкомаркёры",
+    "Level": 1,
+    "IsCategory": true,
+    "ParentName": "Анализы",
+    "Url": null
+  },
+  {
+    "Name": "Микроэлементы",
+    "Level": 1,
+    "IsCategory": true,
+    "ParentName": "Анализы",
+    "Url": null
+  },
+  {
+    "Name": "Исследование структуры желчного камня",
+    "Level": 1,
+    "IsCategory": true,
+    "ParentName": "Анализы",
+    "Url": null
+  },
+  {
+    "Name": "Исследование структуры почечного камня",
+    "Level": 1,
+    "IsCategory": true,
+    "ParentName": "Анализы",
+    "Url": null
+  },
+  {
+    "Name": "Исследование структуры слюнного камня",
+    "Level": 1,
+    "IsCategory": true,
+    "ParentName": "Анализы",
+    "Url": null
+  },
+  {
+    "Name": "Исследования мочи",
+    "Level": 1,
+    "IsCategory": true,
+    "ParentName": "Анализы",
+    "Url": null
+  },
+  {
+    "Name": "Аллергия",
+    "Level": 1,
+    "IsCategory": true,
+    "ParentName": "Анализы",
+    "Url": null
+  },
+  {
+    "Name": "Исследования кала",
+    "Level": 1,
+    "IsCategory": true,
+    "ParentName": "Анализы",
+    "Url": null
+  },
+  {
+    "Name": "Исследование спермы",
+    "Level": 1,
+    "IsCategory": true,
+    "ParentName": "Анализы",
+    "Url": null
+  },
+  {
+    "Name": "Диагностика инфекционных заболеваний",
+    "Level": 1,
+    "IsCategory": true,
+    "ParentName": "Анализы",
+    "Url": null
+  },
+  {
+    "Name": "Цитологические исследования",
+    "Level": 1,
+    "IsCategory": true,
+    "ParentName": "Анализы",
+    "Url": null
+  },
+  {
+    "Name": "Гистологические исследования",
+    "Level": 1,
+    "IsCategory": true,
+    "ParentName": "Анализы",
+    "Url": null
+  },
+  {
+    "Name": "Онкогенетические исследования",
+    "Level": 1,
+    "IsCategory": true,
+    "ParentName": "Анализы",
+    "Url": null
+  },
+  {
+    "Name": "Цитогенетические исследования",
+    "Level": 1,
+    "IsCategory": true,
+    "ParentName": "Анализы",
+    "Url": null
+  },
+  {
+    "Name": "Неинвазивные пренатальные тесты",
+    "Level": 1,
+    "IsCategory": true,
+    "ParentName": "Анализы",
+    "Url": null
+  },
+  {
+    "Name": "Генетические предрасположенности",
+    "Level": 1,
+    "IsCategory": true,
+    "ParentName": "Анализы",
+    "Url": null
+  },
+  {
+    "Name": "Генетическая идентификация биоматериала",
+    "Level": 1,
+    "IsCategory": true,
+    "ParentName": "Анализы",
+    "Url": null
+  },
+  {
+    "Name": "Наследственные заболевания",
+    "Level": 1,
+    "IsCategory": true,
+    "ParentName": "Анализы",
+    "Url": null
+  },
+  {
+    "Name": "Наследственные болезни обмена веществ",
+    "Level": 1,
+    "IsCategory": true,
+    "ParentName": "Анализы",
+    "Url": null
+  },
+  {
+    "Name": "Определение биологического родства: отцовства и материнства",
+    "Level": 1,
+    "IsCategory": true,
+    "ParentName": "Анализы",
+    "Url": null
+  },
+  {
+    "Name": "Определение лекарственных препаратов и психоактивных веществ",
+    "Level": 1,
+    "IsCategory": true,
+    "ParentName": "Анализы",
+    "Url": null
+  },
+  {
+    "Name": "Исследование качества воды и почвы",
+    "Level": 1,
+    "IsCategory": true,
+    "ParentName": "Анализы",
+    "Url": null
+  },
+  {
+    "Name": "Диагностика патологии печени без биопсии: НЭШ-ФиброТест, ФиброТест, СтеатоСкрин",
+    "Level": 1,
+    "IsCategory": true,
+    "ParentName": "Анализы",
+    "Url": null
+  },
+  {
+    "Name": "Дисбиотические состояния кишечника и урогенитального тракта",
+    "Level": 1,
+    "IsCategory": true,
+    "ParentName": "Анализы",
+    "Url": null
+  },
+  {
+    "Name": "COVID-19",
+    "Level": 1,
+    "IsCategory": true,
+    "ParentName": "Анализы",
+    "Url": null
+  },
+  {
+    "Name": "Оценка риска развития заболеваний сердечно-сосудистой системы",
+    "Level": 1,
+    "IsCategory": true,
+    "ParentName": "Комплексы",
+    "Url": null
+  },
+  {
+    "Name": "Диагностика антифосфолипидного синдрома (АФС)",
+    "Level": 1,
+    "IsCategory": true,
+    "ParentName": "Комплексы",
+    "Url": null
+  },
+  {
+    "Name": "Оценка функции печени",
+    "Level": 1,
+    "IsCategory": true,
+    "ParentName": "Комплексы",
+    "Url": null
+  },
+  {
+    "Name": "Инфекции, передаваемые иксодовыми клещами",
+    "Level": 1,
+    "IsCategory": true,
+    "ParentName": "Комплексы",
+    "Url": null
+  },
+  {
+    "Name": "Диагностика состояния почек и мочеполовой системы",
+    "Level": 1,
+    "IsCategory": true,
+    "ParentName": "Комплексы",
+    "Url": null
+  },
+  {
+    "Name": "Диагностика состояния желудочно-кишечного тракта",
+    "Level": 1,
+    "IsCategory": true,
+    "ParentName": "Комплексы",
+    "Url": null
+  },
+  {
+    "Name": "Диагностика заболеваний соединительной ткани",
+    "Level": 1,
+    "IsCategory": true,
+    "ParentName": "Комплексы",
+    "Url": null
+  },
+  {
+    "Name": "Диагностика и контроль сахарного диабета",
+    "Level": 1,
+    "IsCategory": true,
+    "ParentName": "Комплексы",
+    "Url": null
+  },
+  {
+    "Name": "Диагностика анемий",
+    "Level": 1,
+    "IsCategory": true,
+    "ParentName": "Комплексы",
+    "Url": null
+  },
+  {
+    "Name": "Онкология",
+    "Level": 1,
+    "IsCategory": true,
+    "ParentName": "Комплексы",
+    "Url": null
+  },
+  {
+    "Name": "Диагностика и контроль терапии остеопороза",
+    "Level": 1,
+    "IsCategory": true,
+    "ParentName": "Комплексы",
+    "Url": null
+  },
+  {
+    "Name": "Биохимия крови",
+    "Level": 1,
+    "IsCategory": true,
+    "ParentName": "Комплексы",
+    "Url": null
+  },
+  {
+    "Name": "Диагностика состояния щитовидной железы",
+    "Level": 1,
+    "IsCategory": true,
+    "ParentName": "Комплексы",
+    "Url": null
+  },
+  {
+    "Name": "Госпитальные профили",
+    "Level": 1,
+    "IsCategory": true,
+    "ParentName": "Комплексы",
+    "Url": null
+  },
+  {
+    "Name": "Антиоксиданты и оксидативный стресс",
+    "Level": 1,
+    "IsCategory": true,
+    "ParentName": "Комплексы",
+    "Url": null
+  },
+  {
+    "Name": "Здоров ты – здорова страна",
+    "Level": 1,
+    "IsCategory": true,
+    "ParentName": "Комплексы",
+    "Url": null
+  },
+  {
+    "Name": "Гинекология, репродукция",
+    "Level": 1,
+    "IsCategory": true,
+    "ParentName": "Комплексы",
+    "Url": null
+  },
+  {
+    "Name": "Инфекции, передаваемые половым путём (ИППП)",
+    "Level": 1,
+    "IsCategory": true,
+    "ParentName": "Комплексы",
+    "Url": null
+  },
+  {
+    "Name": "Проблемы веса",
+    "Level": 1,
+    "IsCategory": true,
+    "ParentName": "Комплексы",
+    "Url": null
+  },
+  {
+    "Name": "Болезни органов дыхания",
+    "Level": 1,
+    "IsCategory": true,
+    "ParentName": "Комплексы",
+    "Url": null
+  },
+  {
+    "Name": "Определение запасов микроэлементов в организме",
+    "Level": 1,
+    "IsCategory": true,
+    "ParentName": "Комплексы",
+    "Url": null
+  },
+  {
+    "Name": "Витамины и минералы",
+    "Level": 1,
+    "IsCategory": true,
+    "ParentName": "Комплексы",
+    "Url": null
+  },
+  {
+    "Name": "Лабораторные исследования перед диетой",
+    "Level": 1,
+    "IsCategory": true,
+    "ParentName": "Комплексы",
+    "Url": null
+  },
+  {
+    "Name": "Спортивные профили",
+    "Level": 1,
+    "IsCategory": true,
+    "ParentName": "Комплексы",
+    "Url": null
+  },
+  {
+    "Name": "Диагностика паразитарных заболеваний",
+    "Level": 1,
+    "IsCategory": true,
+    "ParentName": "Комплексы",
+    "Url": null
+  },
+  {
+    "Name": "Лабораторные исследования для получения медицинских справок",
+    "Level": 1,
+    "IsCategory": true,
+    "ParentName": "Комплексы",
+    "Url": null
+  },
+  {
+    "Name": "Оценка наличия иммунитета к возбудителям инфекционных заболеваний",
+    "Level": 1,
+    "IsCategory": true,
+    "ParentName": "Комплексы",
+    "Url": null
+  },
+  {
+    "Name": "Коагулологические исследования (коагулограмма)",
+    "Level": 1,
+    "IsCategory": true,
+    "ParentName": "Комплексы",
+    "Url": null
+  },
+  {
+    "Name": "Лабораторная оценка гипофизарно-надпочечниковой системы",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Лабораторная оценка соматотропной функции гипофиза",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Лабораторная оценка функции щитовидной железы",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Оценка функции паращитовидных желез",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Гипофизарные гонадотропные гормоны и пролактин",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Эстрогены и прогестины",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Оценка андрогенной функции",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Нестероидные регуляторные факторы половых желёз",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Мониторинг беременности, биохимические маркёры состояния плода",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Комплексные исследования - скрининг хромосомной патологии плода (пренатальный скрининг)",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Лабораторная оценка эндокринной функции поджелудочной железы и диагностика диабета",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Биогенные амины",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Лабораторная оценка состояния ренин-ангиотензин-альдостероновой системы",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Факторы, участвующие в регуляции аппетита и жирового обмена",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Лабораторная оценка состояния инкреторной функции желудочно-кишечного тракта",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Лабораторная оценка гормональной регуляции эритропоэза",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Лабораторная оценка функции эпифиза",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Клинический анализ крови",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Иммуногематологические исследования",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Групповая принадлежность крови",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Аллоиммунные антитела",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Коагулологические исследования (коагулограмма)",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Комплексные иммунологические исследования",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Лимфоциты, субпопуляции",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Оценка фагоцитоза",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Иммуноглобулины",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Компоненты комплемента",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Регуляторы и медиаторы иммунитета",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Интерфероновый статус, оценка чувствительности к иммунотерапевтическим препаратам:",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Оценка чувствительности к препаратам:",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Технология Immulite, IgE",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Комплексные панели, IgE (отдельные ответы по аллергенам):",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Смеси пищевых аллергенов,IgE (общий ответ по смеси):",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Смеси дыхательных бытовых аллергенов, IgE (общий ответ по смеси):",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Смеси дыхательных аллергенов из пыльцы растений, IgE (общий ответ по смеси):",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Специфические IgE к отдельным пищевым аллергенам:",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Специфические IgE к гипоаллергенным продуктам (подбор диеты)",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Специфические IgE к отдельным бытовым дыхательным аллергенам",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Специфические IgE к отдельным аллергенам пыльцы растений",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Специфические IgE к химическим соединениям и медицинским препаратам",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "АСИТ",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Лекарственная аллергия (метод активации базофилов)",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Анестетики",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Нестероидные противовоспалительные средства (НПВС)",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Технология ALEX",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Комплексные панели, IgG (отдельные ответы по аллергенам):",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Смеси пищевых аллергенов,IgG (общий ответ по смеси):",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Смеси дыхательных бытовых аллергенов, IgG, (общий ответ по смеси):",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Специфические IgG к отдельным пищевым аллергенам",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Специфические IgG к гипоаллергенным продуктам (подбор диеты)",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Специфические IgG к отдельным бытовым аллергенам",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Технология ImmunoCAP",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Аллергокомпоненты ImmunoCAP",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Бытовые аллергены",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Весенние аллергены",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Злаковые травы",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Лекарственные и профессиональные аллергены",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Маркеры риска анафилаксии",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Насекомые и их яды",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Пищевые аллергены",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Технология Protia",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Комплексные исследования",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Смеси аллергенов грибов/плесени, IgE",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Смеси аллергенов животных",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Смеси бытовых дыхательных аллергенов, IgE:",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Смеси дыхательных аллергенов из пыльцы растений, IgE",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Смеси инсектных аллергенов и ядов насекомых, IgE",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Смеси пищевых аллергенов, IgE",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Смеси профессиональных аллергенов",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Специфические IgE к аллергенам грибов/плесени",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Специфические IgE к инсектным аллергенам и ядам насекомых",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Специфические IgE к отдельным профессиональным аллергенам",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Специфические IgE к химическим соединениям и лекарственным препаратам",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Специфические IgЕ к отдельным аллергенам животных",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Специфические IgЕ к отдельным пищевым аллергенам",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Антиоксиданты и маркеры оксидативного стресса",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Диагностика заболеваний сердечно-сосудистой системы",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Оценка микрофлоры организма",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Исследования Novabiom",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Исследования АБТ",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Исследования Биомаркер",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Системные заболевания соединительной ткани",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Ревматоидный артрит, поражения суставов",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Антифосфолипидный синдром",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Васкулиты и поражения почек",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Комплексные исследования:",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Аутоиммунные поражения желудочно-кишечного тракта. Целиакия",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Целиакия",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Воспалительные заболевания кишечника",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Аутоиммунная патология желудка",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Аутоиммунный панкреатит/IgG4-связанное системное заболевание",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Аутоиммунные поражения печени",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Неврологические аутоиммунные заболевания",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Антитела к антигенам эндокринной части поджелудочной железы",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Антитела к стероидпродуцирующим тканям",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Аутоиммунные заболевания кожи",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Заболевания легких и сердца",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Иммунная тромбоцитопения",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Клинический анализ мочи",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Биохимический анализ мочи",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Токсичные вещества",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Клинический анализ кала",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Биохимический анализ кала",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Светооптическое исследование сперматозоидов",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Электронно-микроскопическое исследование спермы",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Антиспермальные антитела",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Вирус иммунодефицита человека (ВИЧ)",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Гепатит A",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Гепатит B",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Гепатит C",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Гепатиты D, G",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Гепатит E",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Герпетическая инфекция: вирусы простого герпеса человека 1 и 2 типов",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Ветряная оспа: опоясывающий лишай; вирус Varicella-zoster; вирус герпеса человека 3 типа",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Инфекционный мононуклеоз: Вирус Эпштейна-Барр (вирус герпеса человека 4 типа)",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Цитомегаловирусная инфекция: вирус герпеса человека 5 типа",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Герпесвирус человека 6 типа",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Герпесвирус человека 7 типа",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Герпесвирус человека 8 типа",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Т-лимфотропные вирусы",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Краснуха",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Корь",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Эпидемический паротит",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Респираторный синцитиальный вирус",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Аденовирусная инфекция",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Грипп (скрининг)",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Вирус гриппа А/B, качественное определение РНК (Influenza virus A/B, RNA)",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Определение возбудителей острых респираторных вирусных инфекций человека (ОРВИ): РНК респираторно-синцитиального вируса, метапневмовируса, вирусов парагриппа 1, 2, 3 и 4 типов, коронавирусов, риновирусов, ДНК аденовирусов групп B, C и E и бокавируса",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Острые кишечные инфекции",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Ротавирус",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Норовирусы",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Энтеровирусы",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Высокий онкогенный риск",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Низкий онкогенный риск",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Расширенный спектр (21 тип)",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Клещевой энцефалит",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Парвовирус В19",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Хантавирусы",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Бактериальные инфекции",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Общие обзорные исследования: бактериоскопические и культуральные",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Сифилис",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Боррелиоз (Болезнь Лайма)",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Мобилункус",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Бактероиды",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Гонорея",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Гарднереллёз: бактериальный вагиноз",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Туберкулёз",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Хеликобактерная инфекция",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Антитела к Helicobacter pylori: иммуноферментный анализ",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Антитела к Helicobacter pylori: анализ методом вестерн-блот",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Криптоспоридиоз",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Микоплазменная инфекция",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Уреаплазменная инфекция",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Хламидийная инфекция",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Листериоз",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Стрептококковая инфекция",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Менингококковая инфекция",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Стафилококковая инфекция",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Дифтерия",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Коклюш",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Дифференцированное выявление ДНК Bordetella species: Bordetella pertussis (возбудитель коклюша) и Bordetella bronchiseptica (возбудитель бронхосептикоза) в соскобе эпителиальных клеток слизистой ротоглотки и/или носоглотки",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Шигеллезы и Сальмонеллезы",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Эшерихиоз",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Кампилобактериоз",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Клостридиоз",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Иерсиниоз",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Бруцеллёз",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Легионеллез",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Столбняк",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Эрлихиоз",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Грибковые инфекции",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Кандидоз",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Протозойные инфекции",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Дизентерийный амёбиаз",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Лямблиоз",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Токсоплазмоз",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Трихомониаз",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Гельминтозы",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Энтеробиоз",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Аскаридоз",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Токсокароз",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Описторхоз",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Трихинеллёз",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Эхинококкоз",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Стронгилоидоз",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Вирус Коксаки",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Дерматофиты",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Клещи с животных",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Неинвазивные пренатальные тесты методом NGS",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Определение пола плода",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Резус фактор плода",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Атаксия Фридрейха",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Атрофия зрительного нерва",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Болезнь Вильсона-Коновалова",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Гемофилия",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Гипер-IgD синдром",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Ихтиоз",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Миотоническая дистрофия",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Муковисцидоз",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Мышечная дистрофия",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Нарушения детерминации пола",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Наследственная нейропатия",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Наследственные моногенные заболевания и состояния",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Наследственный ангионевротический отёк",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Нейросенсорная несиндромальная тугоухость",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Окулофарингеальная мышечная дистрофия",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Периодическая болезнь",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Семейная гиперхолестеринемия",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Семейная периодическая лихорадка",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Синдром Криглера-Найара",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Синдром Мартина-Белл",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Синдром Ретта",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Спинальная амиотрофия",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Спинально-бульбарная амиотрофия Кеннеди",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Торсионная дистония",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Хорея Гентингтона",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "ЦАДАСИЛ",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Наследственные болезни обмена веществ",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Биохимические тесты",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Генетические тесты",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Неинвазивное дородовое определение отцовства",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Определение биологического родства в семье: отцовства и материнства",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Антибиотики / противомикробные средства",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Антидепрессанты",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Антикоагулянты",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Антипсихотические препараты / нейролептики",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Иммуносупрессивные препараты",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Противосудорожные /противоэпилептические средства и транквилизаторы",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Сердечные гликозиды",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Скрининг на наркотические и психоактивные вещества",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Цитостатические /противоопухолевые препараты",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Высокотехнологичное исследование качества воды",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Скрининговое химическое исследование воды",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Радионуклидный анализ воды",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Исследование качества почвы",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Расчётные тесты, выполняемые по результатам СтеатоСкрина без взятия крови",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Общая оценка естественной микрофлоры организма",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Исследование микробиоценоза урогенитального тракта",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Фемофлор-Скрин",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Фемофлор 8",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Фемофлор 16",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Фемофлор 2",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Специфическая оценка естественной микрофлоры организма",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  },
+  {
+    "Name": "Лактобактерии",
+    "Level": 2,
+    "IsCategory": true,
+    "ParentName": "Чекапы",
+    "Url": null
+  }
+]

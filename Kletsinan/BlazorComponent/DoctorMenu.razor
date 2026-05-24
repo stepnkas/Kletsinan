@@ -1,0 +1,72 @@
+﻿@inject NavigationManager Nav
+@implements IDisposable
+
+@if (!IsIdentityPage)
+{
+    
+}
+@if (IsDashboard)
+{
+    <div class="dr-dashboard-full">
+        <div class="dashboard-grid-full">
+
+            <a href="/Doctor" class="dash-box dash-blue">
+                <div class="dash-icon">╔╗</div>
+                <div class="dash-icon">╚╝</div>
+                <div class="dash-text">Дневник врача</div>
+            </a>
+
+            <a href="/Doctor/PatientHistory" class="dash-box dash-green">
+                <div class="dash-icon">█</div>
+                <div class="dash-text">История пациентов</div>
+            </a>
+
+            <a href="/Doctor/Schedule" class="dash-box dash-grey">
+                <div class="dash-icon">O</div>
+                <div class="dash-text">Моё расписание</div>
+            </a>
+
+        </div>
+    </div>
+}
+else
+{
+    <div class="doctor-sidebar-right">
+        <a href="/Doctor" class="side-btn side-blue">
+            <span class="side-text">Дневник врача</span>
+            <span class="side-icon">╔╗</span>
+            <span class="side-icon">╚╝</span>
+        </a>
+        <a href="/Doctor/PatientHistory" class="side-btn side-green">
+            <span class="side-text">История пациентов</span>
+            <span class="side-icon">█</span>
+        </a>
+        <a href="/Doctor/Schedule" class="side-btn dash-grey">
+            <div class="side-text">Моё расписание</div>
+            <div class="side-icon">O</div>
+        </a>
+    </div>
+
+}
+
+
+@code {
+    private bool IsIdentityPage => Nav.Uri.Contains("/Identity/Account/", StringComparison.OrdinalIgnoreCase);
+
+    private bool IsDashboard =>  Nav.Uri.Equals(Nav.BaseUri, StringComparison.OrdinalIgnoreCase);
+
+    protected override void OnInitialized()
+    {
+        Nav.LocationChanged += OnLocationChanged;
+    }
+
+    private void OnLocationChanged(object? sender, LocationChangedEventArgs e)
+    {
+        InvokeAsync(StateHasChanged);
+    }
+
+    public void Dispose()
+    {
+        Nav.LocationChanged -= OnLocationChanged;
+    }
+}

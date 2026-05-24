@@ -1,0 +1,29 @@
+﻿@inherits LayoutComponentBase
+
+<nav class="white navbar-custom-border">
+    <div class="nav-wrapper px-4">
+
+
+        <a href="/" class="brand-logo black-text">Kletsinan</a>
+
+
+        <a href="#" data-target="mobile-menu" class="sidenav-trigger black-text">
+            <i class="material-icons">menu</i>
+        </a>
+
+
+        <ul class="right hide-on-med-and-down d-flex align-items-center">
+            <li>
+                <a href="/Appointments/CreateAppointmentView" class="nav-appointment-btn">
+                    Записать на приём
+                </a>
+            </li>
+            <li><a href="/" class="black-text">Главная</a></li>
+            <LoginDisplay />
+        </ul>
+    </div>
+</nav>
+
+@code {
+    
+}

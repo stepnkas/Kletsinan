@@ -1,0 +1,10 @@
+﻿@using Kletsinan.BlazorComponent
+
+@{
+    ViewData["Title"] = "История пациентов";
+}
+
+<h3>@ViewData["Title"]</h3>
+
+<component type="typeof(PatientSearch)"
+           render-mode="ServerPrerendered" />

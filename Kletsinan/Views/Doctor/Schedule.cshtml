@@ -1,0 +1,68 @@
+﻿@model List<Kletsinan.Models.CalendarEventModel>
+
+@{
+    ViewData["Title"] = "Календарь врача";
+}
+
+<h3>@ViewData["Title"]</h3>
+
+<div id="calendar"></div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+
+        var calendarEl = document.getElementById('calendar');
+
+        var calendar = new FullCalendar.Calendar(calendarEl, {
+
+            initialView: 'timeGridWeek',
+
+            locale: 'ru',
+
+            firstDay: 1,
+
+            headerToolbar: {
+                left: 'prev,next today',
+                center: 'title',
+                right: 'timeGridWeek,dayGridMonth'
+            },
+
+            buttonText: {
+                today: 'Сегодня',
+                month: 'Месяц',
+                week: 'Неделя',
+                day: 'День',
+                list: 'Список'
+            },
+
+            allDayText: 'Весь день',
+
+            events: [
+                @foreach (var e in Model)
+                {
+                        <text>
+                        {
+                            title: "@Html.Raw(e.Title)",
+                            start: "@e.Start.ToString("s")",
+                            end: "@e.End.ToString("s")",
+                            color: "@e.Color",
+                            url: "/Doctor/StartAppointment?appointmentId=@e.AppointmentId"
+                        },
+                        </text>
+                }
+            ]
+        });
+
+        calendar.render();
+    });
+</script>
+
+<style>
+    #calendar {
+        max-width: 1220px;
+        margin: 20px auto;
+        background: white;
+        padding: 15px;
+        border-radius: 10px;
+    }
+</style>

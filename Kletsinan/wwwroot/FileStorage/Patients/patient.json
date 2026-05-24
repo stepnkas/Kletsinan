@@ -1,0 +1,25 @@
+[
+  {
+    "FirstNameP": "������",
+    "LastNameP": "������",
+    "MiddleNameP": "�����������",
+    "DateBirthP": "2004-12-20",
+    "Gender": "�",
+    "EmailP": "gradus@mail.ru"
+  },
+  {
+    "FirstNameP": "����",
+    "LastNameP": "���������",
+    "DateBirthP": "1992-01-12",
+    "Gender": "�",
+    "PhoneP": "+77777777777",
+    "EmailP": "ina97632@mail.ru"
+  },
+  {
+    "FirstNameP": "����",
+    "LastNameP": "������",
+    "DateBirthP": "1990-02-22",
+    "Gender": "�",
+    "EmailP": "h3llo278y@ya.ru"
+  }
+]

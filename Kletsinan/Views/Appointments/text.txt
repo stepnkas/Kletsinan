@@ -1,0 +1,82 @@
+@using Kletsinan.BlazorComponent
+@model Kletsinan.Models.AppointmentsCreateModel
+
+@{
+    ViewData["Title"] = "«апись на приЄм";
+}
+
+<h4>@ViewData["Title"]</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="CreateAppointmentView">
+            <div class="row">
+                <div class="input-field col s6">
+                    <input asp-for="LastNameP" />
+                    <label>‘амили€</label>
+                </div>
+
+                <div class="input-field col s6">
+                    <input asp-for="FirstNameP" />
+                    <label>»м€</label>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="input-field col s6">
+                    <input asp-for="MiddleNameP" />
+                    <label>ќтчество</label>
+                </div>
+
+                <div class="input-field col s6">
+                    <input asp-for="Phone" />
+                    <label>“елефон</label>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="input-field col s6">
+                    <input asp-for="Email" type="email" required />
+                    <label>Email</label>
+                </div>
+                
+                <div class="input-field col s6">
+                    <input asp-for="DataAppointment" type="datetime-local" required />
+                    <label class="active">ƒата и врем€</label>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="input-field col s12">
+                    <textarea asp-for="Complaint" class="materialize-textarea"></textarea>
+                    <label>∆алобы</label>
+                </div>
+            </div>
+            <component type="typeof(TimeSlots)"
+                       render-mode="ServerPrerendered" />
+
+            <button class="btn waves-effect waves-light" type="submit">
+                «аписатьс€
+            </button>
+            
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+
+}
+кароч как это должно работать, 
+врач заходит в кабинет и в "в дневнике" должны показыватьс€ все пациенты которые к нему записались,
+после чего у Appointmetns в поле Status делаетс€ "проходит",
+далее после оказани€ досмотра, врач назначает лечение и возможно ещЄ один Appointment, 
+но к другому врачу (любому), если нужно создаЄтс€ TestResults (тоесть анализы) тоже в дневнике врача, 
+далее после всего этого, когда пациент выздоровел, все св€занные с ним Appointment удал€ютс€,
+но перед этим занос€тс€ в MedicalRecord, 
+который сохран€етс€ в MedCards (у каждого пациента он свой) и если нужно формируетс€ документ,
+который из мед карты пациента заносит все нужные данные в авто-генератор документа

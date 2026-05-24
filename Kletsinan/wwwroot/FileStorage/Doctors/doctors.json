@@ -1,0 +1,67 @@
+[
+  {
+    "FirstNameD": "Иван",
+    "LastNameD": "Иванов",
+    "MiddleNameD": "Иванович",
+    "Specialization": "Терапевт"
+  },
+  {
+    "FirstNameD": "Алексей",
+    "LastNameD": "Смирнов",
+    "Specialization": "Невролог"
+  },
+  {
+    "FirstNameD": "Мария",
+    "LastNameD": "Петрова",
+    "MiddleNameD": "Васильевна",
+    "Specialization": "Гинеколог"
+  },
+  {
+    "FirstNameD": "Светлана",
+    "LastNameD": "Иванова",
+    "MiddleNameD": "Александровна",
+    "Specialization": "Терапевт"
+  },
+  {
+    "FirstNameD": "Дмитрий",
+    "LastNameD": "Кузнецов",
+    "MiddleNameD": "Васильевич",
+    "Specialization": "Дерматолог"
+  },
+  {
+    "FirstNameD": "Игорь",
+    "LastNameD": "Козлов",
+    "Specialization": "Стоматолог"
+  },
+  {
+    "FirstNameD": "Алина",
+    "LastNameD": "Федорова",
+    "Specialization": "Психиатр"
+  },
+  {
+    "FirstNameD": "Максим",
+    "LastNameD": "Тихонов",
+    "MiddleNameD": "Иванович",
+    "Specialization": "Невролог"
+  },
+  {
+    "FirstNameD": "Елена",
+    "LastNameD": "Морозова",
+    "Specialization": "Гинеколог"
+  },
+  {
+    "FirstNameD": "Виктория",
+    "LastNameD": "Лебедева",
+    "Specialization": "Терапевт"
+  },
+  {
+    "FirstNameD": "Петр",
+    "LastNameD": "Чернов",
+    "Specialization": "Психиатр"
+  },
+  {
+    "FirstNameD": "Степан",
+    "LastNameD": "Новиков",
+    "Specialization": "Дерматолог"
+  }
+]
