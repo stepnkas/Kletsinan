@@ -20,6 +20,17 @@ namespace Kletsinan.Controllers
         private readonly IMapper _mapper;
         private readonly DbContextKletsinan _context;
 
+        private void LoadDoctors(AppointmentsCreateModel model)
+        {
+            model.Doctors = _repoDoctor.GetAll()
+                .Where(x => x.Specialization == "Терапевт")
+                .Select(d => new SelectListItem
+                {
+                    Value = d.DoctorsId.ToString(),
+                    Text = d.LastNameD + " " + d.FirstNameD
+                }).ToList();
+        }
+
         public AppointmentsController(IRepository<Appointments, long> repoAppo, IRepository<Doctors, long> repoDoctor, IRepository<Patients, long> repoPatient, IMapper mapper, DbContextKletsinan context)
         {
             _repoAppo = repoAppo;
@@ -61,14 +72,23 @@ namespace Kletsinan.Controllers
         {
             if (ModelState.IsValid)
             {
-                model.Doctors = _repoDoctor.GetAll()
-                    .Where(x => x.Specialization == "Терапевт")
-                    .Select(d => new SelectListItem
-                    {
-                        Value = d.DoctorsId.ToString(),
-                        Text = d.LastNameD + " " + d.FirstNameD
-                    }).ToList();
+                LoadDoctors(model);
+                return View(model);
+            }
 
+            var appointmentDate = model.SelectedTime?.Date;
+
+            bool alreadyHasAppointment = _context.Appointments
+                .Any(a =>
+                    a.Doctors.DoctorsId == model.DoctorId &&
+                    a.Patients.EmailP == model.Email &&
+                    a.DataAppointment.Date == appointmentDate);
+
+            if (alreadyHasAppointment)
+            {
+                ModelState.AddModelError("", "У вас уже есть запись к этому врачу на выбранный день");
+
+                LoadDoctors(model);
                 return View(model);
             }
 
@@ -76,14 +96,7 @@ namespace Kletsinan.Controllers
             {
                 ModelState.AddModelError("", "Выберите время");
 
-                model.Doctors = _repoDoctor.GetAll()
-                    .Where(x => x.Specialization == "Терапевт")
-                    .Select(d => new SelectListItem
-                    {
-                        Value = d.DoctorsId.ToString(),
-                        Text = d.LastNameD + " " + d.FirstNameD
-                    }).ToList();
-
+                LoadDoctors(model);
                 return View(model);
             }
 
@@ -97,14 +110,7 @@ namespace Kletsinan.Controllers
             {
                 ModelState.AddModelError("", "Некорректный врач");
 
-                model.Doctors = _repoDoctor.GetAll()
-                    .Where(x => x.Specialization == "Терапевт")
-                    .Select(d => new SelectListItem
-                    {
-                        Value = d.DoctorsId.ToString(),
-                        Text = d.LastNameD + " " + d.FirstNameD
-                    }).ToList();
-
+                LoadDoctors(model);
                 return View(model);
             }
 
@@ -116,14 +122,7 @@ namespace Kletsinan.Controllers
             {
                 ModelState.AddModelError("", "Это время уже занято");
 
-                model.Doctors = _repoDoctor.GetAll()
-                    .Where(x => x.Specialization == "Терапевт")
-                    .Select(d => new SelectListItem
-                    {
-                        Value = d.DoctorsId.ToString(),
-                        Text = d.LastNameD + " " + d.FirstNameD
-                    }).ToList();
-
+                LoadDoctors(model);
                 return View(model);
             }
             var patient = model.Patient = _repoPatient.GetAll().Where(p => p.EmailP == model.Email).ToList();
@@ -143,6 +142,8 @@ namespace Kletsinan.Controllers
                 };
 
                 _context.Patients.Add(Newpatient);
+
+
 
                 var appointment = new Appointments
                 {

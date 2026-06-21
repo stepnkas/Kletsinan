@@ -1,7 +1,9 @@
 ﻿using Kletsinan.Authorize;
+using Kletsinan.BuisnessLogic;
 using Kletsinan.DataStorage;
 using Kletsinan.Domains;
 using Kletsinan.EnumModel;
+using Kletsinan.Models;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.Identity.Client;
 using Newtonsoft.Json;
@@ -27,6 +29,9 @@ namespace Kletsinan.DataAccessLayer
             SeedDoctors();
             SeedSchedules();
             SeedPatients();
+
+            SeedDemoAppointments();
+
             SeedServices();
             SeedUserRolesAsync(container).Wait();
             SeedDiagnosis(container);
@@ -64,6 +69,55 @@ namespace Kletsinan.DataAccessLayer
 
             _context.Service.AddRange(services);
             _context.SaveChanges();
+        }
+
+        public void SeedDemoAppointments()
+        {
+            if (_context.Appointments.Any())
+                return;
+
+            var doctor = _context.Doctors.FirstOrDefault();
+
+            if (doctor == null)
+                return;
+
+            var patients = _context.Patients.ToList();
+
+            if (!patients.Any())
+                return;
+
+            DateTime[] dates =
+            {
+                new DateTime(DateTime.Now.Year, DateTime.Now.Month, 23),
+                new DateTime(DateTime.Now.Year, DateTime.Now.Month, 24)
+            };
+
+            foreach (var date in dates)
+            {
+                var slots = GetSlotsForDoctor(doctor.DoctorsId, date);
+
+                int count = Math.Min(patients.Count, slots.Count);
+
+                for (int i = 0; i < count; i++)
+                {
+                    _context.Appointments.Add(new Appointments
+                    {
+                        DoctorId = doctor.DoctorsId,
+                        PatientId = patients[i].PatientsId,
+                        DataAppointment = slots[i].Start,
+                        Status = "Запланирован",
+                        Complaint = "Тестовая запись"
+                    });
+                }
+            }
+
+            _context.SaveChanges();
+        }
+        private List<TimeSlotModel> GetSlotsForDoctor(long doctorId, DateTime date)
+        {
+            var service = new ScheduleService(_context);
+
+            return service.GetSlots(doctorId, date);
         }
 
         public void SeedTestLabs()

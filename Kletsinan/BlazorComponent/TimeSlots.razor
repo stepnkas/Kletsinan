@@ -21,7 +21,7 @@
 
 <input type="date" @bind="date" @bind:after="Load" />
 
-@if (slots.Any())
+@if (slots.Any() && takeTime == false)
 {
     <div class="collection">
         @foreach (var slot in slots)
@@ -31,6 +31,7 @@
                        name="slot"
                        value="@slot.Start"
                        @onchange="() => SelectSlot(slot)"
+                       
                        disabled="@slot.isBooked" />
                 <span>
                     @slot.Start.ToString("HH:mm") - @slot.End.ToString("HH:mm")
@@ -55,6 +56,7 @@
 
     private DateTime date = DateTime.Today;
     private DateTime? selectedTime;
+    private bool takeTime = false;
 
     protected override void OnInitialized()
     {
